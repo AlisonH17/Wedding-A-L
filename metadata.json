@@ -1,0 +1,6 @@
+{
+  "name": "Alison & Luis — Invitación de Boda",
+  "description": "Invitación de boda, confirmación de asistencia y galería colaborativa de recuerdos para Alison y Luis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

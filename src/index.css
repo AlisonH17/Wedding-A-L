@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta fiel a las tarjetas impresas y al sistema de Stitch */
+  --color-azul-celeste: #B9E2F2;
+  --color-azul-pastel: #D9EEF8;
+  --color-azul-acuarela: #CBE6F7;
+  --color-azul-petroleo: #075A7D;
+  --color-azul-luis: #3C84B5;
+  --color-dorado: #C89F1B;
+  --color-dorado-claro: #E6C86E;
+  --color-gold-text: #735C00;
+  --color-negro-suave: #1E2428;
+  --color-success: #1E6B52;
+  --color-on-success: #FFFFFF;
+  --color-warning: #8A5A00;
+  --color-on-warning: #FFFFFF;
+
+  --color-light-primary: #075A7D;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #C6E7FF;
+  --color-light-on-primary-container: #001E2D;
+  --color-light-secondary: #B9E2F2;
+  --color-light-on-secondary: #001F28;
+  --color-light-secondary-container: #DCEFF7;
+  --color-light-on-secondary-container: #053542;
+  --color-light-tertiary: #735C00;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #FFEFCC;
+  --color-light-on-tertiary-container: #241A00;
+  --color-light-surface: #FFFFFF;
+  --color-light-on-surface: #1E2428;
+  --color-light-on-surface-variant: #40484E;
+  --color-light-surface-container-low: #F8FCFF;
+  --color-light-surface-container: #EFF7FB;
+  --color-light-surface-container-high: #DCEFF7;
+  --color-light-outline: #70787E;
+  --color-light-outline-variant: #C0C7CE;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #410002;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 56px;
+  --spacing-page-margin: 20px;
+
+  --font-display: "Sacramento", cursive;
+  --font-headline: "Lora", Georgia, serif;
+  --font-title: "Alegreya Sans", sans-serif;
+  --font-body: "Alegreya Sans", sans-serif;
+  --font-label: "Alegreya Sans", sans-serif;
+
+  --text-display-lg: 68px;
+  --text-display-lg--line-height: 74px;
+  --text-display-lg-mobile: 46px;
+  --text-display-lg-mobile--line-height: 52px;
+  --text-display-md: 42px;
+  --text-display-md--line-height: 48px;
+  --text-display-md-mobile: 30px;
+  --text-display-md-mobile--line-height: 36px;
+  --text-headline-lg: 34px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg-mobile: 26px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-md: 18px;
+  --text-title-md--line-height: 24px;
+  --text-body-lg: 19px;
+  --text-body-lg--line-height: 29px;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-label-lg: 15px;
+  --text-label-lg--line-height: 20px;
+  --text-label-md: 13px;
+  --text-label-md--line-height: 16px;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+}
+
+.watercolor-wash {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(185, 226, 242, 0.55) 0%, rgba(185, 226, 242, 0) 48%),
+    radial-gradient(circle at 86% 12%, rgba(203, 230, 247, 0.5) 0%, rgba(203, 230, 247, 0) 42%),
+    radial-gradient(circle at 80% 82%, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0) 36%),
+    radial-gradient(circle at 14% 85%, rgba(185, 226, 242, 0.45) 0%, rgba(185, 226, 242, 0) 45%),
+    #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

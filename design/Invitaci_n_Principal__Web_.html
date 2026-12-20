@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alison &amp; Luis — Invitación de Boda (Web)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d7e03bb6367ebbe2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'azul-celeste': '#B9E2F2',
+        'azul-pastel': '#DCEFF7',
+        'azul-petroleo': '#075A7D',
+        'dorado': '#D4AF37',
+        'gold-text': '#735C00',
+        'negro-suave': '#242424',
+        'success': '#1E6B52',
+        'on-success': '#FFFFFF',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#075A7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C6E7FF',
+        'light-on-primary-container': '#001E2D',
+        'light-secondary': '#B9E2F2',
+        'light-on-secondary': '#001F28',
+        'light-secondary-container': '#DCEFF7',
+        'light-on-secondary-container': '#053542',
+        'light-tertiary': '#735C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFCC',
+        'light-on-tertiary-container': '#241A00',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#242424',
+        'light-on-surface-variant': '#40484E',
+        'light-surface-container-low': '#F9FDFF',
+        'light-surface-container': '#EFF7FB',
+        'light-surface-container-high': '#DCEFF7',
+        'light-outline': '#70787E',
+        'light-outline-variant': '#C0C7CE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'dark-primary': '#90CEF6',
+        'dark-on-primary': '#00344B',
+        'dark-primary-container': '#004C6B',
+        'dark-on-primary-container': '#C6E7FF',
+        'dark-secondary': '#89B1C1',
+        'dark-on-secondary': '#001F28',
+        'dark-secondary-container': '#234C59',
+        'dark-on-secondary-container': '#DCF5FF',
+        'dark-tertiary': '#E9C349',
+        'dark-on-tertiary': '#241A00',
+        'dark-tertiary-container': '#574500',
+        'dark-on-tertiary-container': '#FFEFCC',
+        'dark-surface': '#12181C',
+        'dark-on-surface': '#E6ECEF',
+        'dark-on-surface-variant': '#C0C7CE',
+        'dark-surface-container-low': '#182026',
+        'dark-surface-container': '#1E282F',
+        'dark-surface-container-high': '#27333C',
+        'dark-outline': '#8A9298',
+        'dark-outline-variant': '#40484E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Great Vibes"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Alegreya Sans"', 'sans-serif'],
+        'body': ['"Alegreya Sans"', 'sans-serif'],
+        'label': ['"Alegreya Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['20px', { lineHeight: '30px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&amp;family=Alegreya+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-screen w-full flex flex-col">
+
+    <!-- Navegación superior escritorio -->
+    <header class="sticky top-0 z-40 bg-light-surface/95 border-b border-light-secondary-container">
+      <div class="max-w-5xl mx-auto px-gutter-lg py-4 flex items-center justify-between gap-gutter-md">
+        <a href="#portada" class="font-display text-display-md text-light-primary leading-none" data-design-text-token="display-md">Alison &amp; Luis</a>
+        <nav aria-label="Navegación principal" class="flex items-center gap-gutter-lg">
+          <a href="#cuenta-regresiva" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors" data-design-text-token="label-md">Cuenta regresiva</a>
+          <a href="#ceremonia" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors" data-design-text-token="label-md">Ceremonia</a>
+          <a href="#recepcion" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors" data-design-text-token="label-md">Recepción</a>
+          <a href="#rsvp" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors" data-design-text-token="label-md">Asistencia</a>
+          <a href="../galeria-colaborativa/GaleriaRecuerdos.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors" data-design-text-token="label-md">Galería</a>
+          <a href="../panel-administracion/PanelAdministracion.html" class="px-4 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-light-secondary transition-colors" data-design-text-token="label-md">Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- SECCIÓN 1 — PORTADA -->
+      <section id="portada" class="relative py-20 px-gutter-lg overflow-hidden bg-light-surface">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA7P5r1I4gdCVyFX4HGihCf3oMKPRvEkJgT16oK-m-_9Cfpdf_Mc_xViZImjbmpwtHPVBpWK2kZ9MN5fGfiOruVo8reew0CnmqGhvVDsYhw4OD6SlHAWb-QXTxikg6OjCtTNBxFmZKHTBOd8VqeGd8T0MoJmpJrgWS4cRUE36eEoF1ZhnINmmtX8GtuygKFTFEDPGQ4cvgy3AnYcUIZrmHdOPXpWh4k_cDtzrsaDWcZK_vPnaIXbOSgP-aotDaEkg" alt="Decoración floral en acuarela celeste y dorado" class="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none select-none mix-blend-multiply" data-stitch-original-src="9ab70d90a505d184===../../images/acuarela_floral_boda.jpg">
+        <div class="relative z-10 max-w-3xl mx-auto rounded-xl bg-light-surface/90 border border-dorado/40 px-5 md:px-12 py-12 md:py-14 flex flex-col items-center text-center gap-gutter-lg shadow-sm">
+          <span class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md uppercase tracking-widest" data-design-text-token="label-md">
+            Nos casamos
+          </span>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-primary">
+            Alison &amp; Luis
+          </h1>
+
+          <div class="flex items-center justify-center gap-4 w-56" aria-hidden="true">
+            <span class="h-px flex-1 bg-dorado/60"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-dorado"></span>
+            <span class="h-px flex-1 bg-dorado/60"></span>
+          </div>
+
+          <p class="font-headline text-headline-md text-light-on-surface italic max-w-xl text-pretty" data-design-text-token="headline-md">
+            «Tenemos el placer de invitarte a celebrar nuestro día especial»
+          </p>
+
+          <div class="px-6 md:px-8 py-3 rounded-full bg-light-secondary-container border border-dorado/40">
+            <p class="font-headline text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">
+              Miércoles 23 de diciembre de 2026
+            </p>
+          </div>
+
+          <a href="#cuenta-regresiva" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-6 md:px-8 py-3.5 md:py-4 rounded-full bg-light-primary text-light-on-primary hover:opacity-90 transition-opacity">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Descubrir nuestra invitación</span>
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_downward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2 — CUENTA REGRESIVA -->
+      <section id="cuenta-regresiva" class="py-14 px-gutter-lg bg-light-surface-container-low border-y border-light-secondary-container">
+        <div class="max-w-4xl mx-auto flex flex-col items-center text-center gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-gold-text uppercase tracking-widest" data-design-text-token="label-md">Cuenta regresiva</span>
+            <h2 class="font-headline text-headline-lg text-light-primary" data-design-text-token="headline-lg">
+              Cada vez falta menos para nuestro gran día
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md sm:gap-gutter-lg w-full max-w-2xl">
+            <div class="rounded-xl bg-light-surface border border-dorado/40 py-6 px-4 flex flex-col items-center">
+              <span id="w-days" class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">13</span>
+              <span class="font-label text-label-md text-light-on-surface-variant mt-1" data-design-text-token="label-md">Días</span>
+            </div>
+            <div class="rounded-xl bg-light-surface border border-dorado/40 py-6 px-4 flex flex-col items-center">
+              <span id="w-hours" class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">08</span>
+              <span class="font-label text-label-md text-light-on-surface-variant mt-1" data-design-text-token="label-md">Horas</span>
+            </div>
+            <div class="rounded-xl bg-light-surface border border-dorado/40 py-6 px-4 flex flex-col items-center">
+              <span id="w-minutes" class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">45</span>
+              <span class="font-label text-label-md text-light-on-surface-variant mt-1" data-design-text-token="label-md">Minutos</span>
+            </div>
+            <div class="rounded-xl bg-light-surface border border-dorado/40 py-6 px-4 flex flex-col items-center">
+              <span id="w-seconds" class="font-headline text-headline-lg text-gold-text tabular-nums" data-design-text-token="headline-lg">20</span>
+              <span class="font-label text-label-md text-light-on-surface-variant mt-1" data-design-text-token="label-md">Segundos</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3 Y 4 — NUESTRA CEREMONIA Y NUESTRA RECEPCIÓN -->
+      <section id="ceremonia" class="py-16 px-gutter-lg bg-light-surface">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
+
+          <!-- Tarjeta Ceremonia -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-light-surface border border-dorado/40 overflow-hidden flex flex-col shadow-sm">
+            <div class="aspect-[4/3] w-full bg-light-secondary-container/40 border-b border-dorado/30 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAi4k2LQbhp-nNGmdQPh3Qtq0W6Ls5uOr5gljtoJFk4sj4NUOO50lJMFIpOHBlOnT8mtUYuQgan8HhW5pX90V0q3GeNEtNnURq7VS2CDxFrizi02Cu7WB8WIRweYr1iUkH59oLH9J1-qdFpepNpZJyDEqlw4tZg-rhL6h_Ah4fyB1bbaOdhG6-UrC5FycB4lEzxA-dtr37R9hBBl3zwCHenwMuJlHegdMacy_k15JODkzCXNW_5Wb8mZmlo" alt="Fachada del Palacio de los Matrimonios del Vedado" class="w-full h-full object-cover object-center" data-stitch-original-src="75a60eea137f3536===../../uploads/palacio-de-los-matrimonios-del-vedado-247f2e.jpg">
+            </div>
+            <div class="p-gutter-xl flex-1 flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-gold-text uppercase tracking-wider" data-design-text-token="label-md">Nuestra Ceremonia</span>
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md tabular-nums" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-sm" aria-hidden="true">schedule</span>
+                    <span>1:00 p. m.</span>
+                  </span>
+                </div>
+                <h2 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">
+                  Palacio de los Matrimonios del Vedado
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Miércoles 23 de diciembre de 2026
+                </p>
+                <p class="inline-flex items-start gap-2 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-lg text-light-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                  <span>Calle 25 entre M y N, Vedado</span>
+                </p>
+              </div>
+              <a href="https://maps.google.com/?q=Palacio+de+los+Matrimonios+del+Vedado+Calle+25+entre+M+y+N" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-dorado/40 hover:bg-light-secondary transition-colors font-label text-label-lg">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">location_on</span>
+                <span data-design-text-token="label-lg">Ver ubicación en Google Maps</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Tarjeta Recepción -->
+          <article id="recepcion" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-light-surface-container-low border border-light-primary/25 overflow-hidden flex flex-col shadow-sm">
+            <div class="aspect-[4/3] w-full bg-light-primary-container/40 border-b border-light-primary/15 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHZ5xGBq98yEpuvNb3h7oktlXmafTYgUC7BBg3QYw6FvxghG9NLSIiPYGF18tZoiGWANYkxtjq7-E5inraz-A49b1xD1Qh_EFsfgMjBTJPauj2ywcPF7EIJvjV6wgwzse2sOW_mEb35ZaejasfdKuHdGHSgpe9ugj8KAO5iV6cT_1b9-2OwS2kYmpVUBai358ZgKixXbHIFcoYF86GnjIIR6QrMpC4WOu7LcHNWNIUz5GywtCl8i5TrYku" alt="Fachada de la Asociación Culinaria de La Habana - Casa del Chef" class="w-full h-full object-cover object-center" data-stitch-original-src="61af7b153e37aff9===../../uploads/asociaci-on-culinaria-de-la-habana-casa-f89c62.jpg">
+            </div>
+            <div class="p-gutter-xl flex-1 flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-light-primary uppercase tracking-wider" data-design-text-token="label-md">Nuestra Recepción</span>
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-primary/10 text-light-primary border border-light-primary/20 font-label text-label-md tabular-nums" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-sm" aria-hidden="true">schedule</span>
+                    <span>2:00 p. m.</span>
+                  </span>
+                </div>
+                <h2 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">
+                  Asociación Culinaria de La Habana - Casa del Chef
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Miércoles 23 de diciembre de 2026
+                </p>
+                <p class="inline-flex items-start gap-2 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-lg text-light-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                  <span>Calle Xifré entre Estrella y Maloja, Centro Habana</span>
+                </p>
+              </div>
+              <a href="https://maps.google.com/?q=Asociacion+Culinaria+de+La+Habana+Casa+del+Chef+Centro+Habana" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:opacity-90 transition-opacity font-label text-label-lg">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">location_on</span>
+                <span data-design-text-token="label-lg">Ver ubicación en Google Maps</span>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- SECCIÓN 5 — MENSAJE ESPECIAL -->
+      <section id="mensaje" class="py-16 px-gutter-lg bg-light-surface-container border-y border-light-secondary-container">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+          <div class="md:col-span-6 rounded-xl overflow-hidden border border-dorado/40 shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxNDd3bE5NibXHEzd-kNewHIjZSOPJ9F8GvusEbED_Vy9XLNW_Mthg2cEU8f9jv4wtmBK8-SJoPiOyWObCRF5FXu5Lbw9Am2g7ucZfOm0UwbJY2KY1Xlc-R44RhYQE71r7-zsEhGiDlGEpcj5rIf15vWBdccXBEeQyTH7f60OKLX2XIZ-05-h3h3suYZX9lV8GEn0tTkkaJDVAApjwzafmL3NhT94I5UD0ZWeWH9b6vhPWugUqIInYeAsyDjidXU63" alt="Fotografía romántica de Alison y Luis" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="a85a1cd01f36ede7===../../images/novios_mensaje_especial.jpg">
+          </div>
+          <div class="md:col-span-6 flex flex-col gap-gutter-md text-left">
+            <span class="material-symbols-outlined text-3xl text-dorado" aria-hidden="true">favorite</span>
+            <blockquote class="font-headline text-headline-md text-light-on-surface italic leading-relaxed text-pretty" data-design-text-token="headline-md">
+              «Hay momentos que se convierten en recuerdos para toda la vida. Nos haría muy felices compartir este día tan especial contigo».
+            </blockquote>
+            <p class="font-display text-display-md text-light-primary" data-design-text-token="display-md">Alison &amp; Luis</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 6 — CONFIRMACIÓN DE ASISTENCIA -->
+      <section id="rsvp" class="py-16 px-gutter-lg bg-light-surface">
+        <div class="max-w-2xl mx-auto rounded-xl bg-light-surface-container-low border border-dorado/40 p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+          <div class="text-center flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-gold-text uppercase tracking-widest" data-design-text-token="label-md">Confirmación de asistencia</span>
+            <h2 class="font-headline text-headline-lg text-light-primary text-balance" data-design-text-token="headline-lg">
+              ¿Nos acompañas en este día tan especial?
+            </h2>
+          </div>
+
+          <form id="w-rsvp-form" class="flex flex-col gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nombre del invitado</span>
+              <input id="w-rsvp-name" type="text" required placeholder="Ej. Carlos Mendoza" class="w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+            </label>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <label class="cursor-pointer">
+                <input type="radio" name="w-attendance" value="Sí, asistiré" checked class="peer sr-only">
+                <span class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface peer-checked:bg-light-primary peer-checked:text-light-on-primary peer-checked:border-light-primary font-label text-label-lg transition-colors">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-lg">Sí, asistiré</span>
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="w-attendance" value="No podré asistir" class="peer sr-only">
+                <span class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface peer-checked:bg-light-secondary-container peer-checked:text-light-on-secondary-container peer-checked:border-light-primary font-label text-label-lg transition-colors">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">cancel</span>
+                  <span data-design-text-token="label-lg">No podré asistir</span>
+                </span>
+              </label>
+            </div>
+
+            <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-4 rounded-full bg-light-primary text-light-on-primary hover:opacity-90 transition-opacity">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">chat</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Confirmar por WhatsApp</span>
+            </button>
+          </form>
+
+          <div id="w-rsvp-success" class="hidden rounded-lg bg-light-surface border border-success/40 p-gutter-md flex items-center gap-gutter-sm" role="status">
+            <span class="material-symbols-outlined text-success text-xl" aria-hidden="true">check_circle</span>
+            <p id="w-rsvp-preview" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 7 — GALERÍA COLABORATIVA -->
+      <section id="galeria" class="py-16 px-gutter-lg bg-light-surface-container-low border-t border-light-secondary-container">
+        <div class="max-w-5xl mx-auto flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-gold-text uppercase tracking-widest" data-design-text-token="label-md">Galería colaborativa</span>
+              <h2 class="font-headline text-headline-lg text-light-primary" data-design-text-token="headline-lg">Nuestros recuerdos</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Comparte con nosotros los momentos que captures de este día tan especial
+              </p>
+            </div>
+            <a href="../galeria-colaborativa/GaleriaRecuerdos.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity shrink-0">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">photo_camera</span>
+              <span data-design-text-token="label-lg">Compartir fotografías</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md items-start">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAPiPThpW7XpIcjZ1qk-bCX4nCW3kqS6JXT7-FuqisxhUfradMG2HbsT5F8e8Rh1X5qwNjGMULTS-cPpxOfH15cgVN9YK01wbz4ZjhQj7gHofF9lEYF6BswvJ8u-SMeaylKj5qXbjzU7Wlwgp1ws9k2v-tjMkXmv3uhbgCZ3J2dGYT_qucKNxtWlvXmGcyrYFuKwU34uk0SyFVB_vZx5cNkrEr7g1MKPljDanD2KaOZtmC_dsbwkoDvFoCk1QQ" alt="Ramo de novia" class="w-full rounded-md border border-light-outline-variant object-cover aspect-[3/4]" data-stitch-original-src="0c9aeca0e13aa1fe===../../images/muestra_boda_ramos.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDjFBfuRXaZcVTcUWZkNJORLrw2wymk6mc6KamtVs_EquVvB9hufSUWn_Sc54RjXn0_B_5pcHqs5F2nmqvT_CECyfSES1O9BgFYcGgbiU92ia5DaatIRetVMFK08dxtMaa3qq8hfFV3tdgzmcudCX0fA64Xy2ZcxzwUkz2tz4sGE2pjKub5mPXuLhQC5mAAS8qhrNpYoxLfr-4omI88cBBdDRHnyg1OVSm8OcanFYt5R2bimU_qKnIChE03Mphd" alt="Brindis de boda" class="w-full rounded-md border border-light-outline-variant object-cover aspect-[4/3]" data-stitch-original-src="bba527b95d49906d===../../images/muestra_boda_brindis.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrACDhDD6Kqo2Q8jWuG3pqiRgXebF9r6UqfTjho0oSgH6s0d5qRcpbVm3inINjhLqirJyoelPR-O-NuiVb6tG3e2YDk9xAokyPKp0qFDwWL3w5nNFj-xJDyA9X0p8bID0FhFfWnbhvNZ9TXrbAoVKwJhwmGvahKwRuPxXrX6LyU60UF1Zo2XoQq0WtJOKzBgel9uQZR7QeKmPCFKStOOoGo5m93fDrGhThORoHsXaYd7Axlsjkrh3Knol9ws" alt="Mesa de recepción" class="w-full rounded-md border border-light-outline-variant object-cover aspect-square" data-stitch-original-src="7aa365d72510ee75===../../images/muestra_boda_mesa.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmI9ZVCIiLN4ma34GpRjhjn0r1eIYul8AoAoG8t6keBwaRLoPYKOTI4WZKM4dmbF3iOR3NG2eWvXXnvxxa0GA8NNsFG7TqRU2tdcsybmQlLJVFtiCLegrb1THX6aE3G2QCZI5DQuxr5hE7UgMrorwq2JLivxlEzKrtIwAWzb4iy9xrPfzDkB-qeuEDhR3pbvS5px0-OSN6PB_w5ueyI7sHLZ4WMtU8hThrNlaF0b4he9eh58TCfxCoW-LQIp5WyA" alt="Anillos de boda" class="w-full rounded-md border border-light-outline-variant object-cover aspect-[3/4]" data-stitch-original-src="96a8ca53410bd40c===../../images/muestra_boda_anillos.jpg">
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SECCIÓN 8 — CIERRE -->
+    <footer class="relative py-16 px-gutter-lg bg-light-surface text-center border-t border-light-secondary-container overflow-hidden">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrA7P5r1I4gdCVyFX4HGihCf3oMKPRvEkJgT16oK-m-_9Cfpdf_Mc_xViZImjbmpwtHPVBpWK2kZ9MN5fGfiOruVo8reew0CnmqGhvVDsYhw4OD6SlHAWb-QXTxikg6OjCtTNBxFmZKHTBOd8VqeGd8T0MoJmpJrgWS4cRUE36eEoF1ZhnINmmtX8GtuygKFTFEDPGQ4cvgy3AnYcUIZrmHdOPXpWh4k_cDtzrsaDWcZK_vPnaIXbOSgP-aotDaEkg" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none select-none mix-blend-multiply rotate-180" data-stitch-original-src="9ab70d90a505d184===../../images/acuarela_floral_boda.jpg">
+      <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center gap-gutter-md">
+        <p class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+          Gracias por formar parte de nuestra historia
+        </p>
+        <p class="font-display text-display-lg text-light-primary" data-design-text-token="display-lg">
+          Alison &amp; Luis
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const target = new Date('2026-12-23T13:00:00').getTime();
+      function update() {
+        const diff = Math.max(0, target - Date.now());
+        document.getElementById('w-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('w-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+        document.getElementById('w-minutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+        document.getElementById('w-seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      }
+      update();
+      setInterval(update, 1000);
+
+      document.getElementById('w-rsvp-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('w-rsvp-name').value.trim() || 'Invitado';
+        const status = document.querySelector('input[name="w-attendance"]:checked').value;
+        document.getElementById('w-rsvp-preview').textContent =
+          `Mensaje listo para WhatsApp: «Hola Alison y Luis, soy ${name}. ${status}.»`;
+        document.getElementById('w-rsvp-success').classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

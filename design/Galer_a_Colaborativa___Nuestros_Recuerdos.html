@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestros Recuerdos — Galería Colaborativa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d7e03bb6367ebbe2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'azul-celeste': '#B9E2F2',
+        'azul-pastel': '#DCEFF7',
+        'azul-petroleo': '#075A7D',
+        'dorado': '#D4AF37',
+        'gold-text': '#735C00',
+        'negro-suave': '#242424',
+        'success': '#1E6B52',
+        'on-success': '#FFFFFF',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#075A7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C6E7FF',
+        'light-on-primary-container': '#001E2D',
+        'light-secondary': '#B9E2F2',
+        'light-on-secondary': '#001F28',
+        'light-secondary-container': '#DCEFF7',
+        'light-on-secondary-container': '#053542',
+        'light-tertiary': '#735C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFCC',
+        'light-on-tertiary-container': '#241A00',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#242424',
+        'light-on-surface-variant': '#40484E',
+        'light-surface-container-low': '#F9FDFF',
+        'light-surface-container': '#EFF7FB',
+        'light-surface-container-high': '#DCEFF7',
+        'light-outline': '#70787E',
+        'light-outline-variant': '#C0C7CE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'dark-primary': '#90CEF6',
+        'dark-on-primary': '#00344B',
+        'dark-primary-container': '#004C6B',
+        'dark-on-primary-container': '#C6E7FF',
+        'dark-secondary': '#89B1C1',
+        'dark-on-secondary': '#001F28',
+        'dark-secondary-container': '#234C59',
+        'dark-on-secondary-container': '#DCF5FF',
+        'dark-tertiary': '#E9C349',
+        'dark-on-tertiary': '#241A00',
+        'dark-tertiary-container': '#574500',
+        'dark-on-tertiary-container': '#FFEFCC',
+        'dark-surface': '#12181C',
+        'dark-on-surface': '#E6ECEF',
+        'dark-on-surface-variant': '#C0C7CE',
+        'dark-surface-container-low': '#182026',
+        'dark-surface-container': '#1E282F',
+        'dark-surface-container-high': '#27333C',
+        'dark-outline': '#8A9298',
+        'dark-outline-variant': '#40484E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Great Vibes"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Alegreya Sans"', 'sans-serif'],
+        'body': ['"Alegreya Sans"', 'sans-serif'],
+        'label': ['"Alegreya Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['20px', { lineHeight: '30px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&amp;family=Alegreya+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface flex flex-col">
+
+    <!-- Encabezado con Alison & Luis y botón para volver -->
+    <header class="sticky top-0 z-40 bg-light-surface/95 border-b border-light-secondary-container px-page-margin py-3 flex items-center justify-between gap-2">
+      <a href="../invitacion-movil/InvitacionMovil.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-md hover:bg-light-secondary-container transition-colors">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-md">Volver a la invitación</span>
+      </a>
+      <span class="font-display text-display-md-mobile text-light-primary leading-none" data-design-text-token="display-md-mobile">Alison &amp; Luis</span>
+    </header>
+
+    <main class="flex-1 px-page-margin py-8 flex flex-col gap-gutter-lg">
+
+      <!-- Título y descripción -->
+      <section class="text-center flex flex-col items-center gap-gutter-xs">
+        <span class="font-label text-label-sm text-gold-text uppercase tracking-widest" data-design-text-token="label-sm">Álbum de invitados</span>
+        <h1 class="font-headline text-headline-lg-mobile text-light-primary" data-design-text-token="headline-lg-mobile">Nuestros recuerdos</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Sube y descarga las fotografías capturadas durante nuestra boda para conservar cada momento juntos.
+        </p>
+      </section>
+
+      <!-- Zona de subida rápida -->
+      <section class="rounded-xl border-2 border-dashed border-light-primary/40 bg-light-surface-container-low p-gutter-md flex flex-col items-center text-center gap-gutter-sm">
+        <input id="gal-file-input" type="file" accept="image/*" multiple class="sr-only">
+        <button type="button" id="gal-upload-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">upload_file</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Subir fotografías</span>
+        </button>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+          Toca para elegir fotos o arrástralas aquí (JPG, PNG)
+        </p>
+
+        <div id="gal-upload-feedback" class="hidden w-full pt-2 flex flex-col gap-2 text-left">
+          <div class="flex items-center justify-between">
+            <span id="gal-upload-name" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">recuerdo.jpg</span>
+            <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">100%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-secondary-container overflow-hidden">
+            <div class="h-full bg-light-primary rounded-full w-full"></div>
+          </div>
+          <p class="inline-flex items-center gap-1 font-body text-body-sm text-success" data-design-text-token="body-sm">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+            <span>Subida completada correctamente.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- Selector de estados de galería (Normal, Cargando, Vacío, Error) -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full flex flex-col gap-gutter-md">
+        <div role="tablist" aria-label="Estados de la galería" class="grid grid-cols-4 gap-1 p-1 rounded-full bg-light-surface-container border border-light-outline-variant">
+          <button role="tab" type="button" data-state-tab="loaded" aria-selected="true" class="state-tab py-1.5 px-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm text-center">
+            <span data-design-text-token="label-sm">Galería</span>
+          </button>
+          <button role="tab" type="button" data-state-tab="loading" aria-selected="false" class="state-tab py-1.5 px-2 rounded-full text-light-on-surface-variant font-label text-label-sm text-center">
+            <span data-design-text-token="label-sm">Cargando</span>
+          </button>
+          <button role="tab" type="button" data-state-tab="empty" aria-selected="false" class="state-tab py-1.5 px-2 rounded-full text-light-on-surface-variant font-label text-label-sm text-center">
+            <span data-design-text-token="label-sm">Vacío</span>
+          </button>
+          <button role="tab" type="button" data-state-tab="error" aria-selected="false" class="state-tab py-1.5 px-2 rounded-full text-light-on-surface-variant font-label text-label-sm text-center">
+            <span data-design-text-token="label-sm">Error</span>
+          </button>
+        </div>
+
+        <!-- Estado 1: Galería Masonry con muestras -->
+        <div id="state-loaded" role="tabpanel" class="columns-2 gap-gutter-sm space-y-gutter-sm">
+          <button type="button" data-src="https://lh3.googleusercontent.com/aida/ALJJyrAPiPThpW7XpIcjZ1qk-bCX4nCW3kqS6JXT7-FuqisxhUfradMG2HbsT5F8e8Rh1X5qwNjGMULTS-cPpxOfH15cgVN9YK01wbz4ZjhQj7gHofF9lEYF6BswvJ8u-SMeaylKj5qXbjzU7Wlwgp1ws9k2v-tjMkXmv3uhbgCZ3J2dGYT_qucKNxtWlvXmGcyrYFuKwU34uk0SyFVB_vZx5cNkrEr7g1MKPljDanD2KaOZtmC_dsbwkoDvFoCk1QQ" data-title="Ramo de novia · Muestra" class="gal-item block w-full rounded-md overflow-hidden border border-light-outline-variant" data-stitch-original-data-src="0c9aeca0e13aa1fe===../../images/muestra_boda_ramos.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAPiPThpW7XpIcjZ1qk-bCX4nCW3kqS6JXT7-FuqisxhUfradMG2HbsT5F8e8Rh1X5qwNjGMULTS-cPpxOfH15cgVN9YK01wbz4ZjhQj7gHofF9lEYF6BswvJ8u-SMeaylKj5qXbjzU7Wlwgp1ws9k2v-tjMkXmv3uhbgCZ3J2dGYT_qucKNxtWlvXmGcyrYFuKwU34uk0SyFVB_vZx5cNkrEr7g1MKPljDanD2KaOZtmC_dsbwkoDvFoCk1QQ" alt="Ramo de novia" class="w-full h-auto object-cover" data-stitch-original-src="0c9aeca0e13aa1fe===../../images/muestra_boda_ramos.jpg">
+          </button>
+          <button type="button" data-src="https://lh3.googleusercontent.com/aida/ALJJyrDjFBfuRXaZcVTcUWZkNJORLrw2wymk6mc6KamtVs_EquVvB9hufSUWn_Sc54RjXn0_B_5pcHqs5F2nmqvT_CECyfSES1O9BgFYcGgbiU92ia5DaatIRetVMFK08dxtMaa3qq8hfFV3tdgzmcudCX0fA64Xy2ZcxzwUkz2tz4sGE2pjKub5mPXuLhQC5mAAS8qhrNpYoxLfr-4omI88cBBdDRHnyg1OVSm8OcanFYt5R2bimU_qKnIChE03Mphd" data-title="Brindis · Muestra" class="gal-item block w-full rounded-md overflow-hidden border border-light-outline-variant" data-stitch-original-data-src="bba527b95d49906d===../../images/muestra_boda_brindis.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDjFBfuRXaZcVTcUWZkNJORLrw2wymk6mc6KamtVs_EquVvB9hufSUWn_Sc54RjXn0_B_5pcHqs5F2nmqvT_CECyfSES1O9BgFYcGgbiU92ia5DaatIRetVMFK08dxtMaa3qq8hfFV3tdgzmcudCX0fA64Xy2ZcxzwUkz2tz4sGE2pjKub5mPXuLhQC5mAAS8qhrNpYoxLfr-4omI88cBBdDRHnyg1OVSm8OcanFYt5R2bimU_qKnIChE03Mphd" alt="Brindis de boda" class="w-full h-auto object-cover" data-stitch-original-src="bba527b95d49906d===../../images/muestra_boda_brindis.jpg">
+          </button>
+          <button type="button" data-src="https://lh3.googleusercontent.com/aida/ALJJyrACDhDD6Kqo2Q8jWuG3pqiRgXebF9r6UqfTjho0oSgH6s0d5qRcpbVm3inINjhLqirJyoelPR-O-NuiVb6tG3e2YDk9xAokyPKp0qFDwWL3w5nNFj-xJDyA9X0p8bID0FhFfWnbhvNZ9TXrbAoVKwJhwmGvahKwRuPxXrX6LyU60UF1Zo2XoQq0WtJOKzBgel9uQZR7QeKmPCFKStOOoGo5m93fDrGhThORoHsXaYd7Axlsjkrh3Knol9ws" data-title="Decoración · Muestra" class="gal-item block w-full rounded-md overflow-hidden border border-light-outline-variant" data-stitch-original-data-src="7aa365d72510ee75===../../images/muestra_boda_mesa.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrACDhDD6Kqo2Q8jWuG3pqiRgXebF9r6UqfTjho0oSgH6s0d5qRcpbVm3inINjhLqirJyoelPR-O-NuiVb6tG3e2YDk9xAokyPKp0qFDwWL3w5nNFj-xJDyA9X0p8bID0FhFfWnbhvNZ9TXrbAoVKwJhwmGvahKwRuPxXrX6LyU60UF1Zo2XoQq0WtJOKzBgel9uQZR7QeKmPCFKStOOoGo5m93fDrGhThORoHsXaYd7Axlsjkrh3Knol9ws" alt="Mesa de recepción" class="w-full h-auto object-cover" data-stitch-original-src="7aa365d72510ee75===../../images/muestra_boda_mesa.jpg">
+          </button>
+          <button type="button" data-src="https://lh3.googleusercontent.com/aida/ALJJyrCmI9ZVCIiLN4ma34GpRjhjn0r1eIYul8AoAoG8t6keBwaRLoPYKOTI4WZKM4dmbF3iOR3NG2eWvXXnvxxa0GA8NNsFG7TqRU2tdcsybmQlLJVFtiCLegrb1THX6aE3G2QCZI5DQuxr5hE7UgMrorwq2JLivxlEzKrtIwAWzb4iy9xrPfzDkB-qeuEDhR3pbvS5px0-OSN6PB_w5ueyI7sHLZ4WMtU8hThrNlaF0b4he9eh58TCfxCoW-LQIp5WyA" data-title="Anillos · Muestra" class="gal-item block w-full rounded-md overflow-hidden border border-light-outline-variant" data-stitch-original-data-src="96a8ca53410bd40c===../../images/muestra_boda_anillos.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmI9ZVCIiLN4ma34GpRjhjn0r1eIYul8AoAoG8t6keBwaRLoPYKOTI4WZKM4dmbF3iOR3NG2eWvXXnvxxa0GA8NNsFG7TqRU2tdcsybmQlLJVFtiCLegrb1THX6aE3G2QCZI5DQuxr5hE7UgMrorwq2JLivxlEzKrtIwAWzb4iy9xrPfzDkB-qeuEDhR3pbvS5px0-OSN6PB_w5ueyI7sHLZ4WMtU8hThrNlaF0b4he9eh58TCfxCoW-LQIp5WyA" alt="Anillos de boda" class="w-full h-auto object-cover" data-stitch-original-src="96a8ca53410bd40c===../../images/muestra_boda_anillos.jpg">
+          </button>
+        </div>
+
+        <!-- Estado 2: Cargando (Skeleton) -->
+        <div id="state-loading" role="tabpanel" class="hidden grid grid-cols-2 gap-gutter-sm" aria-label="Cargando fotografías">
+          <div class="h-44 rounded-md bg-light-secondary-container/70 animate-pulse"></div>
+          <div class="h-36 rounded-md bg-light-secondary-container/70 animate-pulse"></div>
+          <div class="h-36 rounded-md bg-light-secondary-container/70 animate-pulse"></div>
+          <div class="h-44 rounded-md bg-light-secondary-container/70 animate-pulse"></div>
+        </div>
+
+        <!-- Estado 3: Vacío -->
+        <div id="state-empty" role="tabpanel" class="hidden rounded-xl bg-light-surface-container-low border border-dorado/40 p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <div class="w-12 h-12 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">photo_library</span>
+          </div>
+          <h2 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Aún no hay recuerdos</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Sé la primera persona en compartir una fotografía especial de este día.
+          </p>
+        </div>
+
+        <!-- Estado 4: Error -->
+        <div id="state-error" role="tabpanel" class="hidden rounded-xl bg-light-error-container/40 border border-light-error/30 p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <div class="w-12 h-12 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">wifi_off</span>
+          </div>
+          <h2 class="font-headline text-title-lg text-light-error" data-design-text-token="title-lg">No pudimos cargar las fotos</h2>
+          <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
+            Verifica tu conexión a internet e inténtalo nuevamente.
+          </p>
+          <button type="button" id="retry-gallery-btn" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+            <span data-design-text-token="label-md">Reintentar</span>
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Vista ampliada de imagen con descarga -->
+    <dialog id="gal-lightbox" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="gal-lb-title" class="rounded-xl bg-light-surface border border-dorado/40 p-gutter-md max-w-sm w-full shadow-lg">
+      <header class="flex items-center justify-between gap-2 mb-3">
+        <h2 id="gal-lb-title" class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Recuerdo</h2>
+        <button type="button" id="gal-lb-close" aria-label="Cerrar imagen" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-primary">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="rounded-lg overflow-hidden bg-light-surface-container mb-4">
+        <img id="gal-lb-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAPiPThpW7XpIcjZ1qk-bCX4nCW3kqS6JXT7-FuqisxhUfradMG2HbsT5F8e8Rh1X5qwNjGMULTS-cPpxOfH15cgVN9YK01wbz4ZjhQj7gHofF9lEYF6BswvJ8u-SMeaylKj5qXbjzU7Wlwgp1ws9k2v-tjMkXmv3uhbgCZ3J2dGYT_qucKNxtWlvXmGcyrYFuKwU34uk0SyFVB_vZx5cNkrEr7g1MKPljDanD2KaOZtmC_dsbwkoDvFoCk1QQ" alt="Fotografía ampliada" class="w-full max-h-96 object-contain" data-stitch-original-src="0c9aeca0e13aa1fe===../../images/muestra_boda_ramos.jpg">
+      </div>
+      <footer>
+        <button type="button" id="gal-lb-download" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">download</span>
+          <span data-design-text-token="label-lg">Descargar fotografía</span>
+        </button>
+      </footer>
+    </dialog>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.state-tab');
+      const panels = {
+        loaded: document.getElementById('state-loaded'),
+        loading: document.getElementById('state-loading'),
+        empty: document.getElementById('state-empty'),
+        error: document.getElementById('state-error'),
+      };
+
+      function showState(key) {
+        Object.keys(panels).forEach((k) => {
+          panels[k].classList.toggle('hidden', k !== key);
+        });
+        tabs.forEach((t) => {
+          const active = t.dataset.stateTab === key;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('bg-light-primary', active);
+          t.classList.toggle('text-light-on-primary', active);
+          t.classList.toggle('text-light-on-surface-variant', !active);
+        });
+      }
+
+      tabs.forEach((t) => t.addEventListener('click', () => showState(t.dataset.stateTab)));
+      document.getElementById('retry-gallery-btn').addEventListener('click', () => showState('loaded'));
+
+      const input = document.getElementById('gal-file-input');
+      document.getElementById('gal-upload-btn').addEventListener('click', () => input.click());
+      input.addEventListener('change', () => {
+        if (!input.files || !input.files.length) return;
+        document.getElementById('gal-upload-name').textContent = input.files[0].name;
+        document.getElementById('gal-upload-feedback').classList.remove('hidden');
+      });
+
+      const lb = document.getElementById('gal-lightbox');
+      const lbImg = document.getElementById('gal-lb-img');
+      const lbTitle = document.getElementById('gal-lb-title');
+      document.querySelectorAll('.gal-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          lbImg.src = btn.dataset.src;
+          lbTitle.textContent = btn.dataset.title;
+          lb.showModal();
+        });
+      });
+      document.getElementById('gal-lb-close').addEventListener('click', () => lb.close());
+      document.getElementById('gal-lb-download').addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = lbImg.src;
+        a.download = 'alison-luis-recuerdo.jpg';
+        a.click();
+      });
+    })();
+  </script>
+
+
+</body></html>
