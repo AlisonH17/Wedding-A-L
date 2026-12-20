@@ -28,6 +28,7 @@ export default defineConfig(() => {
         },
       },
     ],
+    base: '/Wedding-A-L/',
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
