@@ -1,4 +1,5 @@
 import { WEDDING_CONFIG } from '../config/weddingConfig';
+import { publicAsset } from '../utils/publicAssets';
 
 interface FooterSectionProps {
   coupleNames?: string;
@@ -12,7 +13,7 @@ export function FooterSection({ coupleNames = WEDDING_CONFIG.coupleNames }: Foot
     >
       <div className="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <img
-          src="/assets/aistudio/Fondo_Acuarela_Azul_y_Dorado_Floral_1c1c580e.png"
+          src={publicAsset('assets/aistudio/Fondo_Acuarela_Azul_y_Dorado_Floral_1c1c580e.png')}
           alt=""
           className="w-full h-full object-cover object-center opacity-85"
         />

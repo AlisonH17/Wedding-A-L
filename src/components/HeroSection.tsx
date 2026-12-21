@@ -1,4 +1,5 @@
 import { WEDDING_CONFIG } from '../config/weddingConfig';
+import { publicAsset } from '../utils/publicAssets';
 import { AppIcon } from './AppIcon';
 
 interface HeroSectionProps {
@@ -27,7 +28,10 @@ export function HeroSection({
       id="portada"
       className="relative px-page-margin md:px-gutter-lg pt-8 pb-12 md:py-14 flex flex-col items-center text-center overflow-hidden bg-[#D9EFF9]"
     >
-      <div className="relative z-10 w-full max-w-4xl mx-auto rounded-2xl bg-[#F7FBFE] bg-[url('/assets/aistudio/Fondo_Acuarela_Azul_y_Dorado_Floral_1c1c580e.png')] bg-no-repeat bg-[length:145%_auto] bg-bottom sm:bg-[length:100%_100%] sm:bg-center border border-dorado/50 px-6 sm:px-20 md:px-28 py-8 md:py-10 flex flex-col items-center text-center gap-2.5 md:gap-3.5 shadow-md">
+      <div
+        className="relative z-10 w-full max-w-4xl mx-auto rounded-2xl bg-[#F7FBFE] bg-no-repeat bg-[length:145%_auto] bg-bottom sm:bg-[length:100%_100%] sm:bg-center border border-dorado/50 px-6 sm:px-20 md:px-28 py-8 md:py-10 flex flex-col items-center text-center gap-2.5 md:gap-3.5 shadow-md"
+        style={{ backgroundImage: `url("${publicAsset('assets/aistudio/Fondo_Acuarela_Azul_y_Dorado_Floral_1c1c580e.png')}")` }}
+      >
         <span className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-azul-acuarela/90 text-light-on-secondary-container font-label text-label-sm md:text-label-md uppercase tracking-widest">
           Nos casamos
         </span>

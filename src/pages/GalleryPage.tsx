@@ -13,10 +13,8 @@ import {
   uploadSinglePhotoWithProgress,
   verifyGalleryAccess,
 } from '../services/galleryService';
-import { WEDDING_CONFIG } from '../config/weddingConfig';
 import type { PublicSiteConfigResponse } from '../types/api';
 import type { AppView, GalleryPhoto } from '../types/wedding';
-import { getHavanaCountdown, type CountdownSnapshot } from '../utils/dateTime';
 import { downloadPhoto } from '../utils/download';
 
 interface GalleryPageProps {
@@ -177,41 +175,11 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
     }
   }, [isOnline, loadConfig]);
 
-  const unlockTargetIso = config?.galleryUnlockAt || WEDDING_CONFIG.galleryUnlockIsoHavana;
-  const [unlockCountdown, setUnlockCountdown] = useState<CountdownSnapshot>(() =>
-    getHavanaCountdown(WEDDING_CONFIG.galleryUnlockIsoHavana)
-  );
-
-  useEffect(() => {
-    setUnlockCountdown(getHavanaCountdown(unlockTargetIso));
-    const timer = window.setInterval(() => {
-      setUnlockCountdown(getHavanaCountdown(unlockTargetIso));
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [unlockTargetIso]);
-
-  const isDateUnlocked = config
-    ? config.galleryUnlockedByDate && unlockCountdown.isPast
-    : unlockCountdown.isPast;
-
-  // Si el reloj alcanza el día de la boda mientras la página está abierta y el servidor aún reportaba bloqueo, recargar config
-  useEffect(() => {
-    if (
-      isOnline &&
-      !configLoading &&
-      config &&
-      !config.galleryUnlockedByDate &&
-      unlockCountdown.isPast
-    ) {
-      void loadConfig();
-    }
-  }, [isOnline, configLoading, config, unlockCountdown.isPast, loadConfig]);
-
   const isUnlocked = useMemo(() => {
-    if (!config || !isDateUnlocked) return false;
+    if (!config) return false;
     if (!config.galleryAccessEnabled) return true;
     return Boolean(galleryToken);
-  }, [config, galleryToken, isDateUnlocked]);
+  }, [config, galleryToken]);
 
   const loadGalleryPage = useCallback(
     async (offset: number, append: boolean) => {
@@ -574,77 +542,8 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
           </p>
         </section>
 
-        {/* Bloqueo automático hasta el día de la boda (23 de diciembre de 2026) */}
-        {!configLoading && !isDateUnlocked && (
-          <section className="max-w-xl w-full mx-auto rounded-xl bg-light-surface-container-low border border-dorado/50 p-gutter-lg md:p-gutter-xl shadow-xs flex flex-col items-center text-center gap-gutter-md">
-            <div className="w-12 h-12 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center">
-              <AppIcon name="lock" className="w-6 h-6" />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <span className="font-label text-label-sm text-gold-text uppercase tracking-widest">
-                Disponible el día de la boda
-              </span>
-              <h2 className="font-headline text-headline-lg-mobile md:text-title-lg text-light-primary">
-                La galería de fotos aún no está disponible
-              </h2>
-              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                El álbum colaborativo se desbloqueará automáticamente el{' '}
-                <strong className="font-semibold text-light-primary">
-                  miércoles 23 de diciembre de 2026
-                </strong>{' '}
-                (hora de La Habana) para que todos los invitados puedan subir y compartir sus recuerdos.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-4 gap-gutter-sm w-full pt-1">
-              {[
-                { value: unlockCountdown.days, label: 'Días', highlight: false },
-                { value: unlockCountdown.hours, label: 'Horas', highlight: false },
-                { value: unlockCountdown.minutes, label: 'Minutos', highlight: false },
-                { value: unlockCountdown.seconds, label: 'Segundos', highlight: true },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-lg bg-light-surface border border-dorado/40 py-3 px-1 flex flex-col items-center justify-center shadow-2xs"
-                >
-                  <span
-                    className={`font-headline text-headline-md tabular-nums leading-none ${
-                      item.highlight ? 'text-gold-text' : 'text-light-primary'
-                    }`}
-                  >
-                    {item.value}
-                  </span>
-                  <span className="font-label text-label-sm text-light-on-surface-variant mt-1">
-                    {item.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() => onNavigate('invitation')}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-90 transition-opacity cursor-pointer"
-              >
-                <AppIcon name="arrow_back" className="w-4 h-4" />
-                <span>Volver a la invitación</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setQrOpen(true)}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-dorado/40 font-label text-label-md hover:bg-light-secondary transition-colors cursor-pointer"
-              >
-                <AppIcon name="qr_code_2" className="w-4 h-4" />
-                <span>Ver código QR</span>
-              </button>
-            </div>
-          </section>
-        )}
-
         {/* Estado sin conexión */}
-        {isDateUnlocked && !isOnline && (
+        {!isOnline && (
           <section
             role="alert"
             className="rounded-xl bg-light-error-container/40 border border-light-error/30 p-gutter-xl text-center flex flex-col items-center gap-gutter-sm"
@@ -673,7 +572,7 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
         )}
 
         {/* Google Apps Script no conectado en esta vista previa */}
-        {isDateUnlocked && isOnline && !configLoading && backendUnavailable && (
+        {isOnline && !configLoading && backendUnavailable && (
           <section className="rounded-xl bg-light-surface-container-low border border-dorado/50 p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
             <div className="w-12 h-12 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center">
               <AppIcon name="cloud_off" className="w-6 h-6" />
@@ -704,7 +603,7 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
         )}
 
         {/* Error general al cargar configuración */}
-        {isDateUnlocked && isOnline && !configLoading && !backendUnavailable && configError && (
+        {isOnline && !configLoading && !backendUnavailable && configError && (
           <section
             role="alert"
             className="rounded-xl bg-light-error-container/40 border border-light-error/30 p-gutter-xl text-center flex flex-col items-center gap-gutter-sm"
@@ -722,7 +621,7 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
         )}
 
         {/* Puerta de acceso privado (sin registro de usuario) */}
-        {isDateUnlocked && isOnline && !configLoading && !backendUnavailable && config && !isUnlocked && (
+        {isOnline && !configLoading && !backendUnavailable && config && !isUnlocked && (
           <section className="max-w-md w-full mx-auto rounded-xl bg-light-surface-container-low border border-dorado/50 p-gutter-lg md:p-gutter-xl shadow-xs flex flex-col items-center text-center gap-gutter-md">
             <div className="w-12 h-12 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center">
               <AppIcon name="lock" className="w-6 h-6" />
@@ -769,7 +668,7 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
         )}
 
         {/* Galería colaborativa desbloqueada */}
-        {isDateUnlocked && isOnline && !configLoading && !backendUnavailable && config && isUnlocked && (
+        {isOnline && !configLoading && !backendUnavailable && config && isUnlocked && (
           <>
             {/* Zona de selección múltiple y subida hacia Google Drive */}
             <section

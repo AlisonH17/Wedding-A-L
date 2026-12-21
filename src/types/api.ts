@@ -10,8 +10,6 @@ export interface PublicSiteConfigResponse {
   autoPublishPhotos: boolean;
   maxFileSizeMb: number;
   maxFilesPerUpload: number;
-  galleryUnlockedByDate: boolean;
-  galleryUnlockAt: string;
   content: Record<string, string>;
 }
 

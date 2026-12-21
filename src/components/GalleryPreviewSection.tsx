@@ -1,7 +1,5 @@
-import { useEffect, useState } from 'react';
-import { WEDDING_CONFIG } from '../config/weddingConfig';
+import { useState } from 'react';
 import type { AppView, GalleryPhoto } from '../types/wedding';
-import { isGalleryUnlockedOnWeddingDay } from '../utils/dateTime';
 import { AppIcon } from './AppIcon';
 import { PhotoLightbox } from './PhotoLightbox';
 import { QrShareModal } from './QrShareModal';
@@ -11,8 +9,6 @@ interface GalleryPreviewSectionProps {
   photos: GalleryPhoto[];
   showingLivePhotos?: boolean;
   isPrivateGallery?: boolean;
-  unlockAtIso?: string;
-  serverDateUnlocked?: boolean;
   onNavigate: (view: AppView) => void;
 }
 
@@ -20,33 +16,10 @@ export function GalleryPreviewSection({
   photos,
   showingLivePhotos = false,
   isPrivateGallery = true,
-  unlockAtIso = WEDDING_CONFIG.galleryUnlockIsoHavana,
-  serverDateUnlocked,
   onNavigate,
 }: GalleryPreviewSectionProps) {
   const [activePhoto, setActivePhoto] = useState<GalleryPhoto | null>(null);
   const [qrOpen, setQrOpen] = useState(false);
-  const [clientDateUnlocked, setClientDateUnlocked] = useState<boolean>(() =>
-    isGalleryUnlockedOnWeddingDay(unlockAtIso)
-  );
-
-  useEffect(() => {
-    setClientDateUnlocked(isGalleryUnlockedOnWeddingDay(unlockAtIso));
-    const targetMs = new Date(unlockAtIso).getTime();
-    if (Number.isNaN(targetMs) || Date.now() >= targetMs) return;
-
-    const timer = window.setInterval(() => {
-      if (isGalleryUnlockedOnWeddingDay(unlockAtIso)) {
-        setClientDateUnlocked(true);
-        window.clearInterval(timer);
-      }
-    }, 1000);
-
-    return () => window.clearInterval(timer);
-  }, [unlockAtIso]);
-
-  const isDateUnlocked =
-    serverDateUnlocked !== undefined ? serverDateUnlocked && clientDateUnlocked : clientDateUnlocked;
 
   const previewPhotos = photos.slice(0, 4);
 
@@ -65,9 +38,7 @@ export function GalleryPreviewSection({
               Nuestros recuerdos
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-              {!isDateUnlocked
-                ? 'La galería de fotos aún no está disponible; se desbloqueará automáticamente el día de la boda (23 de diciembre de 2026).'
-                : showingLivePhotos
+              {showingLivePhotos
                 ? 'Últimas fotografías compartidas por nuestros invitados durante la celebración.'
                 : isPrivateGallery
                 ? 'Álbum privado para invitados: comparte y descarga los momentos que captures durante nuestra boda.'
@@ -80,9 +51,9 @@ export function GalleryPreviewSection({
             onClick={() => onNavigate('gallery')}
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity shrink-0 cursor-pointer"
           >
-            <AppIcon name={isDateUnlocked ? 'photo_library' : 'lock'} className="w-[18px] h-[18px]" />
+            <AppIcon name="photo_library" className="w-[18px] h-[18px]" />
             <span className="whitespace-nowrap">
-              {isDateUnlocked ? 'Abrir galería colaborativa' : 'Disponible el día de la boda'}
+              Abrir galería colaborativa
             </span>
           </button>
         </div>
@@ -144,9 +115,7 @@ export function GalleryPreviewSection({
           <div className="flex flex-col gap-1">
             <span className="font-label text-label-md text-light-primary">Acceso rápido con QR</span>
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              {isDateUnlocked
-                ? 'Comparte este enlace o código QR durante la boda para que los invitados accedan directamente al álbum online.'
-                : 'Guarda o comparte este código QR: el acceso a la galería se habilitará automáticamente el día de la boda.'}
+              Comparte este enlace o código QR durante la boda para que los invitados accedan directamente al álbum online.
             </p>
           </div>
         </button>

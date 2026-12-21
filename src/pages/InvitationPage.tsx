@@ -11,7 +11,6 @@ import { OFFICIAL_SHOWCASE_PHOTOS, WEDDING_CONFIG } from '../config/weddingConfi
 import { fetchGalleryPhotos, fetchPublicConfig } from '../services/galleryService';
 import type { PublicSiteConfigResponse } from '../types/api';
 import type { AppView, GalleryPhoto } from '../types/wedding';
-import { isGalleryUnlockedOnWeddingDay } from '../utils/dateTime';
 
 interface InvitationPageProps {
   onNavigate: (view: AppView) => void;
@@ -31,12 +30,8 @@ export function InvitationPage({ onNavigate }: InvitationPageProps) {
         if (!active) return;
         setSiteConfig(cfg);
 
-        const unlockedByDate =
-          cfg.galleryUnlockedByDate &&
-          isGalleryUnlockedOnWeddingDay(cfg.galleryUnlockAt || WEDDING_CONFIG.galleryUnlockIsoHavana);
-
-        // Si ya es el día de la boda y la galería es pública, cargar las 4 fotos aprobadas más recientes de Google Drive
-        if (unlockedByDate && !cfg.galleryAccessEnabled) {
+        // El bloqueo por fecha se desactiva temporalmente para permitir pruebas.
+        if (!cfg.galleryAccessEnabled) {
           try {
             const list = await fetchGalleryPhotos({ limit: 4, offset: 0 });
             if (active && list.photos.length > 0) {
@@ -96,8 +91,6 @@ export function InvitationPage({ onNavigate }: InvitationPageProps) {
           photos={previewPhotos}
           showingLivePhotos={showingLivePhotos}
           isPrivateGallery={siteConfig ? siteConfig.galleryAccessEnabled : true}
-          unlockAtIso={siteConfig?.galleryUnlockAt || WEDDING_CONFIG.galleryUnlockIsoHavana}
-          serverDateUnlocked={siteConfig?.galleryUnlockedByDate}
           onNavigate={onNavigate}
         />
       </main>

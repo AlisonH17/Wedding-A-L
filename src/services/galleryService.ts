@@ -51,7 +51,8 @@ function getOrCreateClientSessionId(): string {
 export function getAppsScriptUrl(): string {
   const raw = import.meta.env.VITE_APPS_SCRIPT_URL;
   if (!raw || typeof raw !== 'string') return '';
-  return raw.trim();
+  const url = raw.trim().replace(/[;,\s]+$/, '').replace(/\/+$/, '');
+  return /\/exec$/i.test(url) ? url : `${url}/exec`;
 }
 
 export function isDriveMediaUrl(url: string): boolean {

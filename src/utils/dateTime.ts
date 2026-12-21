@@ -24,12 +24,6 @@ export function getHavanaCountdown(targetIsoHavana: string): CountdownSnapshot {
   };
 }
 
-export function isGalleryUnlockedOnWeddingDay(
-  unlockIsoHavana = '2026-12-23T00:00:00-05:00'
-): boolean {
-  return Date.now() >= new Date(unlockIsoHavana).getTime();
-}
-
 export function getHavanaCurrentClockLabel(): string {
   try {
     return new Intl.DateTimeFormat('es-CU', {

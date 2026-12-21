@@ -13,8 +13,6 @@
  * 4. Copia la URL /exec generada en VITE_APPS_SCRIPT_URL dentro de tu .env local.
  */
 
-const GALLERY_UNLOCK_ISO_HAVANA = '2026-12-23T00:00:00-05:00';
-const GALLERY_UNLOCK_TIMESTAMP_MS = Date.parse(GALLERY_UNLOCK_ISO_HAVANA);
 const DB_FILENAME = '_boda_alison_luis_db.json';
 const DRIVE_FOLDER_DEFAULT_NAME = 'Boda Alison & Luis - Fotos';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -68,18 +66,6 @@ function jsonEnvelope(status, body) {
   return ContentService.createTextOutput(JSON.stringify({ status: status, body: body })).setMimeType(
     ContentService.MimeType.JSON
   );
-}
-
-function isGalleryOpenByWeddingDate() {
-  return Date.now() >= GALLERY_UNLOCK_TIMESTAMP_MS;
-}
-
-function galleryLockedErrorBody() {
-  return {
-    error:
-      'La galería de fotos aún no está disponible. Se desbloqueará automáticamente el día de la boda (23 de diciembre de 2026).',
-    code: 'GALLERY_LOCKED_UNTIL_WEDDING',
-  };
 }
 
 function getOrCreateDriveFolder() {
@@ -734,16 +720,11 @@ function doGet(e) {
         autoPublishPhotos: s.auto_publish_photos !== 'false',
         maxFileSizeMb: Number(s.max_file_size_mb || '10'),
         maxFilesPerUpload: Number(s.max_files_per_upload || '10'),
-        galleryUnlockedByDate: isGalleryOpenByWeddingDate(),
-        galleryUnlockAt: GALLERY_UNLOCK_ISO_HAVANA,
         content: db.siteContent,
       });
     }
 
     if (action === 'gallery_photos') {
-      if (!isGalleryOpenByWeddingDate()) {
-        return jsonEnvelope(403, galleryLockedErrorBody());
-      }
       var accessEnabled = db.settings.gallery_access_enabled !== 'false';
       var token = String(params.token || '').trim();
       if (accessEnabled && !verifyGalleryToken(token)) {
@@ -775,9 +756,6 @@ function doGet(e) {
     }
 
     if (action === 'gallery_media') {
-      if (!isGalleryOpenByWeddingDate()) {
-        return jsonEnvelope(403, galleryLockedErrorBody());
-      }
       var gAccessEnabled = db.settings.gallery_access_enabled !== 'false';
       var gToken = String(params.token || '').trim();
       if (gAccessEnabled && !verifyGalleryToken(gToken)) {
@@ -946,9 +924,6 @@ function doPost(e) {
     cleanupExpiredAdminSessions(db);
 
     if (action === 'gallery_verify') {
-      if (!isGalleryOpenByWeddingDate()) {
-        return jsonEnvelope(403, galleryLockedErrorBody());
-      }
       var fpVerify = String(body.sessionId || 'guest').slice(0, 64);
       if (!checkRateLimit(db, 'verify:' + fpVerify, 20, 10 * 60 * 1000)) {
         saveDb(folder, db);
@@ -996,9 +971,6 @@ function doPost(e) {
     }
 
     if (action === 'gallery_upload') {
-      if (!isGalleryOpenByWeddingDate()) {
-        return jsonEnvelope(403, galleryLockedErrorBody());
-      }
       var uAccessEnabled = db.settings.gallery_access_enabled !== 'false';
       var uToken = String(body.token || '').trim();
       if (uAccessEnabled && !verifyGalleryToken(uToken)) {
